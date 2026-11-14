@@ -1,0 +1,21 @@
+name: fair_share
+description: Fair Share - app accesible para repartir los gastos de un viaje en grupo (practica de Accesibilidad, Grupo F).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

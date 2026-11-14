@@ -1,0 +1,19 @@
+Uso,Primer plano,Fondo,Ratio,Criterio WCAG 2.2,Umbral,Resultado
+Texto principal sobre tarjetas,#1A1D21,#FFFFFF,16.91:1,1.4.3 texto normal,4.5:1,PASS
+Texto principal sobre fondo,#1A1D21,#F5F7FA,15.76:1,1.4.3 texto normal,4.5:1,PASS
+Texto secundario sobre tarjetas,#454E59,#FFFFFF,8.44:1,1.4.3 texto normal,4.5:1,PASS
+Texto secundario sobre fondo,#454E59,#F5F7FA,7.87:1,1.4.3 texto normal,4.5:1,PASS
+Texto del boton primario,#FFFFFF,#1D4F91,8.14:1,1.4.3 texto normal,4.5:1,PASS
+Texto/enlace primario sobre tarjetas,#1D4F91,#FFFFFF,8.14:1,1.4.3 texto normal,4.5:1,PASS
+Texto sobre zona seleccionada,#0F2F5A,#DCE8F8,10.76:1,1.4.3 texto normal,4.5:1,PASS
+Mensaje de error sobre tarjetas,#B3261E,#FFFFFF,6.54:1,1.4.3 texto normal,4.5:1,PASS
+Mensaje de error sobre aviso de error,#B3261E,#FBE9E7,5.58:1,1.4.3 texto normal,4.5:1,PASS
+Mensaje de exito sobre tarjetas,#0B6B4F,#FFFFFF,6.50:1,1.4.3 texto normal,4.5:1,PASS
+Mensaje de exito sobre aviso de exito,#0B6B4F,#E3F3EC,5.66:1,1.4.3 texto normal,4.5:1,PASS
+Texto del aviso (snackbar),#FFFFFF,#1A1D21,16.91:1,1.4.3 texto normal,4.5:1,PASS
+Borde de campo sobre tarjetas,#6B7480,#FFFFFF,4.74:1,1.4.11 componente/estado,3.0:1,PASS
+Borde de campo sobre fondo,#6B7480,#F5F7FA,4.41:1,1.4.11 componente/estado,3.0:1,PASS
+Boton primario sobre fondo,#1D4F91,#F5F7FA,7.59:1,1.4.11 componente/estado,3.0:1,PASS
+Anillo de foco sobre tarjetas,#0B3D91,#FFFFFF,10.04:1,1.4.11 componente/estado,3.0:1,PASS
+Zona seleccionada frente a tarjeta (limite),#1D4F91,#DCE8F8,6.57:1,1.4.11 componente/estado,3.0:1,PASS
+Control deshabilitado (decision propia >=3:1; WCAG lo exime),#6E7681,#E4E7EB,3.70:1,1.4.11 componente/estado,3.0:1,PASS
