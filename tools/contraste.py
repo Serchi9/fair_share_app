@@ -27,6 +27,7 @@ def ratio(a, b):
     return (x + 0.05) / (y + 0.05)
 
 T, C = ("1.4.3 texto normal", 4.5), ("1.4.11 componente/estado", 3.0)
+G = ("1.4.3 texto grande", 3.0)
 FILAS = [
     ("Texto principal sobre tarjetas", "texto", "superficie", T),
     ("Texto principal sobre fondo", "texto", "fondo", T),
@@ -46,6 +47,9 @@ FILAS = [
     ("Anillo de foco sobre tarjetas", "foco", "superficie", C),
     ("Zona seleccionada frente a tarjeta (limite)", "primario", "primarioSuave", C),
     ("Control deshabilitado (decision propia >=3:1; WCAG lo exime)", "deshabTexto", "deshabFondo", C),
+    ("Texto grande: titulos de 24 px en negrita sobre fondo", "texto", "fondo", G),
+    ("Texto grande: saldo Debes en rojo (24 px negrita) sobre tarjetas", "error", "superficie", G),
+    ("Texto grande: saldo Te deben en verde (24 px negrita) sobre tarjetas", "exito", "superficie", G),
 ]
 
 os.makedirs("docs", exist_ok=True)
