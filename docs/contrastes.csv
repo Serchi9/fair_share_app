@@ -20,3 +20,11 @@ Control deshabilitado (decision propia >=3:1; WCAG lo exime),#6E7681,#E4E7EB,3.7
 Texto grande: titulos de 24 px en negrita sobre fondo,#1A1D21,#F5F7FA,15.76:1,1.4.3 texto grande,3.0:1,PASS
 Texto grande: saldo Debes en rojo (24 px negrita) sobre tarjetas,#B3261E,#FFFFFF,6.54:1,1.4.3 texto grande,3.0:1,PASS
 Texto grande: saldo Te deben en verde (24 px negrita) sobre tarjetas,#0B6B4F,#FFFFFF,6.50:1,1.4.3 texto grande,3.0:1,PASS
+S5 Boton Deshacer sobre aviso de exito,#1D4F91,#E3F3EC,7.09:1,1.4.3 texto normal,4.5:1,PASS
+S5 Boton Empezar de cero sobre aviso informativo,#1D4F91,#DCE8F8,6.57:1,1.4.3 texto normal,4.5:1,PASS
+S5 Texto del aviso sobre aviso de exito,#1A1D21,#E3F3EC,14.74:1,1.4.3 texto normal,4.5:1,PASS
+S5 Texto del aviso sobre aviso de error,#1A1D21,#FBE9E7,14.43:1,1.4.3 texto normal,4.5:1,PASS
+S5 Nombre marcado en P5 (primario sobre zona seleccionada),#1D4F91,#DCE8F8,6.57:1,1.4.3 texto normal,4.5:1,PASS
+"S5 Marcador 0,00 del importe (texto secundario sobre campo)",#454E59,#FFFFFF,8.44:1,1.4.3 texto normal,4.5:1,PASS
+S5 Borde del aviso de error sobre fondo,#B3261E,#F5F7FA,6.09:1,1.4.11 componente/estado,3.0:1,PASS
+S5 Borde del aviso de exito sobre fondo,#0B6B4F,#F5F7FA,6.06:1,1.4.11 componente/estado,3.0:1,PASS

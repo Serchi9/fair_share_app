@@ -50,6 +50,15 @@ FILAS = [
     ("Texto grande: titulos de 24 px en negrita sobre fondo", "texto", "fondo", G),
     ("Texto grande: saldo Debes en rojo (24 px negrita) sobre tarjetas", "error", "superficie", G),
     ("Texto grande: saldo Te deben en verde (24 px negrita) sobre tarjetas", "exito", "superficie", G),
+    # Semana 5: combinaciones nuevas que aparecen en la app de Flutter.
+    ("S5 Boton Deshacer sobre aviso de exito", "primario", "exitoFondo", T),
+    ("S5 Boton Empezar de cero sobre aviso informativo", "primario", "primarioSuave", T),
+    ("S5 Texto del aviso sobre aviso de exito", "texto", "exitoFondo", T),
+    ("S5 Texto del aviso sobre aviso de error", "texto", "errorFondo", T),
+    ("S5 Nombre marcado en P5 (primario sobre zona seleccionada)", "primario", "primarioSuave", T),
+    ("S5 Marcador 0,00 del importe (texto secundario sobre campo)", "textoSecundario", "superficie", T),
+    ("S5 Borde del aviso de error sobre fondo", "error", "fondo", C),
+    ("S5 Borde del aviso de exito sobre fondo", "exito", "fondo", C),
 ]
 
 os.makedirs("docs", exist_ok=True)

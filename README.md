@@ -1,7 +1,9 @@
 # Fair Share (Grupo F) — app Flutter
 
 Proyecto de la práctica final de Accesibilidad. Esta carpeta es el repositorio de la app.
-Estado (semana 4): tema accesible medido, rutas de las 7 pantallas (P1–P7) con contenido de maqueta y tests automáticos de accesibilidad. La lógica real llega en la semana 5.
+Estado (semana 5): app funcional v1. Los tres recorridos críticos (R1 registrar un gasto, R2 consultar el balance, R3 marcar una deuda como pagada) funcionan de principio a fin con datos guardados en el móvil, semántica revisada para TalkBack y pruebas automáticas de lógica, recorridos, semántica, orden de lectura y guías de accesibilidad con la letra al 100 % y al 200 %.
+
+Para probar sin teclear datos: en «Mis viajes» vacío, pulsa «Ver un viaje de ejemplo» (Escapada a Lisboa: Lucía, tú, debe 12,50 € a Ana).
 
 ## 1. Instalar en Windows (una sola vez)
 1. Descarga el SDK de Flutter (estable) desde https://docs.flutter.dev/get-started/install/windows y descomprímelo en `C:\src\flutter` (ruta SIN espacios ni tildes, y no dentro de Program Files).
@@ -28,13 +30,22 @@ flutter run
 ## 4. Estructura
 ```
 lib/main.dart, app.dart        arranque, idioma es, sin limitar el escalado de texto
-lib/routes.dart                rutas de P1–P7
+lib/routes.dart                rutas de P1–P7 y sus argumentos
+lib/datos/dinero.dart          importes en céntimos; acepta coma y punto; mensajes de error
+lib/datos/balance.dart         reparto sin perder céntimos, saldos y transferencias mínimas
+lib/datos/modelo.dart          viaje, personas, gastos, liquidaciones y borrador
+lib/datos/almacen.dart         estado de la app y guardado local (shared_preferences)
 lib/theme/app_colors.dart      paleta (cada par medido)
 lib/theme/app_theme.dart       sistema visual: tipografía, botones ≥48dp, campos, errores
+lib/widgets/                   pantalla base, aviso (liveRegion) y filas de saldo
 lib/screens/pN_*.dart          una pantalla por archivo (P1–P7)
-test/accesibilidad_test.dart   guías de accesibilidad + texto al 200 %
+test/logica_test.dart          importes, reparto, 10 casos de balance, deshacer, persistencia
+test/recorridos_test.dart      R1–R3 de principio a fin al 100 % y 200 %, errores y estados
+test/semantica_test.dart       nombres, roles, estados, liveRegion y orden de lectura
+test/accesibilidad_test.dart   guías de Flutter en 12 pantallas/estados al 100 % y 200 %
+test/navegacion_test.dart      botón de volver con texto y acciones en la mitad inferior
 tools/contraste.py             calcula docs/contrastes.csv (ratio, criterio, PASS/FAIL)
-docs/contrastes.csv            tabla de contrastes para la Memoria v4
+docs/contrastes.csv            tabla de contrastes (29 pares)
 ```
 
 ## 5. Reglas del grupo para el código

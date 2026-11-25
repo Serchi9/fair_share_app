@@ -32,19 +32,51 @@ class AppTheme {
 
     final base = ThemeData(useMaterial3: true, colorScheme: esquema).textTheme;
     final textos = base
-        .merge(const TextTheme(
-          headlineSmall: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.3),
-          titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, height: 1.3),
-          titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, height: 1.4),
-          bodyLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w400, height: 1.5),
-          bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w400, height: 1.5),
-          bodySmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, height: 1.4),
-          labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.25),
-        ))
+        .merge(
+          const TextTheme(
+            headlineSmall: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+              height: 1.3,
+            ),
+            titleLarge: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              height: 1.3,
+            ),
+            titleMedium: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              height: 1.4,
+            ),
+            bodyLarge: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w400,
+              height: 1.5,
+            ),
+            bodyMedium: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+              height: 1.5,
+            ),
+            bodySmall: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              height: 1.4,
+            ),
+            labelLarge: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              height: 1.25,
+            ),
+          ),
+        )
         .apply(bodyColor: AppColors.texto, displayColor: AppColors.texto);
 
     const tamanoBoton = Size(objetivoMinimo, objetivoMinimo);
-    final forma = RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
+    final forma = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+    );
     const relleno = EdgeInsets.symmetric(horizontal: 24, vertical: 12);
 
     return ThemeData(
@@ -96,7 +128,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.superficie,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.borde, width: 1.5),
@@ -118,7 +153,9 @@ class AppTheme {
           borderSide: const BorderSide(color: AppColors.error, width: 3),
         ),
         errorStyle: textos.bodyMedium?.copyWith(color: AppColors.error),
-        labelStyle: textos.bodyMedium?.copyWith(color: AppColors.textoSecundario),
+        labelStyle: textos.bodyMedium?.copyWith(
+          color: AppColors.textoSecundario,
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.texto,
