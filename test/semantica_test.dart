@@ -59,8 +59,8 @@ void main() {
       'Atrás',
       'Nuevo gasto',
       'Escapada a Lisboa',
-      'Importe (obligatorio)',
-      'Concepto (opcional)',
+      'Importe',
+      'Concepto',
       'Pagó: Lucía (tú)',
       'Se reparte entre: Todos (4 personas)',
       'Escribe el importe para ver cuánto paga cada persona.',
@@ -180,11 +180,11 @@ void main() {
     await abrirViajeEjemplo(tester);
     await pulsarTexto(tester, 'Añadir gasto');
     await tester.enterText(
-      find.widgetWithText(TextField, 'Importe (obligatorio)'),
+      find.widgetWithText(TextField, 'Importe'),
       '48',
     );
     await tester.enterText(
-      find.widgetWithText(TextField, 'Concepto (opcional)'),
+      find.widgetWithText(TextField, 'Concepto'),
       'Cena',
     );
     await pulsarTexto(tester, 'Guardar gasto');
@@ -231,7 +231,7 @@ void main() {
       tester,
       find.bySemanticsLabel('Marcar pagada: Debes 12,50 euros a Ana'),
     );
-    await pulsarTexto(tester, 'Marcar como pagada (12,50 €)');
+    await pulsarTexto(tester, 'Marcar como pagada (12,50\u00a0€)');
     expect(
       tester.getSemantics(
         find.bySemanticsLabel(RegExp('^Marcada como pagada')),
@@ -292,7 +292,7 @@ void main() {
       await pulsarTexto(tester, 'Añadir gasto');
       // Con el campo enfocado y escrito, como en el emulador.
       await tester.enterText(
-        find.widgetWithText(TextField, 'Importe (obligatorio)'),
+        find.widgetWithText(TextField, 'Importe'),
         '48',
       );
       await tester.pump();
@@ -302,9 +302,9 @@ void main() {
       ];
       // La ayuda «En euros…» se lee justo después del campo.
       final i = etiquetas.indexWhere(
-        (e) => e.startsWith('Importe (obligatorio)'),
+        (e) => e.startsWith('Importe'),
       );
-      expect(etiquetas[i + 1], startsWith('En euros'));
+      expect(etiquetas[i + 1], contains('En euros'));
       s.dispose();
     },
   );

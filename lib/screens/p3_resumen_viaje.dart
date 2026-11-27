@@ -48,6 +48,7 @@ class _EstadoResumenViaje extends State<PantallaResumenViaje> {
         key: UniqueKey(),
         tipo: TipoAviso.exito,
         titulo: 'Gasto guardado',
+        alCerrar: _cerrarAviso,
         mensaje:
             '${gasto.concepto} · ${formatoEuros(gasto.importeCentimos)} · Pagó $pagador',
         mensajeHablado:
@@ -91,6 +92,7 @@ class _EstadoResumenViaje extends State<PantallaResumenViaje> {
         key: ValueKey('pagada-$id'),
         tipo: TipoAviso.exito,
         titulo: 'Marcada como pagada',
+        alCerrar: _cerrarAviso,
         mensaje: frase.visible,
         mensajeHablado: frase.hablada,
         accion: conDeshacer
@@ -119,12 +121,18 @@ class _EstadoResumenViaje extends State<PantallaResumenViaje> {
         key: UniqueKey(),
         tipo: TipoAviso.info,
         titulo: 'Se ha deshecho el cambio',
+        alCerrar: _cerrarAviso,
         mensaje: 'La deuda vuelve a estar pendiente.',
       ),
     );
   }
 
   void _mostrar(Widget aviso) => setState(() => _aviso = aviso);
+
+  void _cerrarAviso() {
+    _temporizador?.cancel();
+    setState(() => _aviso = null);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -183,9 +191,14 @@ class _EstadoResumenViaje extends State<PantallaResumenViaje> {
         ],
         const SizedBox(height: 16),
         OutlinedButton.icon(
-          onPressed: () => Navigator.of(
-            context,
-          ).pushNamed(AppRutas.gastosViaje, arguments: widget.viajeId),
+          onPressed: () {
+            // En P6 se puede editar o eliminar el gasto del aviso: al volver,
+            // el aviso ya no sería cierto (visto con TalkBack en el emulador).
+            _cerrarAviso();
+            Navigator.of(
+              context,
+            ).pushNamed(AppRutas.gastosViaje, arguments: widget.viajeId);
+          },
           icon: const Icon(Icons.receipt_long),
           label: Text('Ver gastos del viaje (${viaje.gastos.length})'),
         ),

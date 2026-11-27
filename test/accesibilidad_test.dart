@@ -23,7 +23,7 @@ void main() {
       await abrirViajeEjemplo(t);
       await pulsarTexto(t, 'Añadir gasto');
       await t.enterText(
-        find.widgetWithText(TextField, 'Importe (obligatorio)'),
+        find.widgetWithText(TextField, 'Importe'),
         '48',
       );
       await pulsarTexto(t, 'Guardar gasto');
@@ -34,7 +34,7 @@ void main() {
         t,
         find.bySemanticsLabel('Marcar pagada: Debes 12,50 euros a Ana'),
       );
-      await pulsarTexto(t, 'Marcar como pagada (12,50 €)');
+      await pulsarTexto(t, 'Marcar como pagada (12,50\u00a0€)');
     },
     'P4 Nuevo gasto': (t) async {
       await abrirViajeEjemplo(t);
@@ -44,7 +44,7 @@ void main() {
       await abrirViajeEjemplo(t);
       await pulsarTexto(t, 'Añadir gasto');
       await t.enterText(
-        find.widgetWithText(TextField, 'Importe (obligatorio)'),
+        find.widgetWithText(TextField, 'Importe'),
         'doce',
       );
       await pulsarTexto(t, 'Guardar gasto');

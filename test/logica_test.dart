@@ -53,8 +53,8 @@ void main() {
 
   group('Formato de importes', () {
     test('visible con € y hablado con «euros»', () {
-      expect(formatoEuros(1250), '12,50 €');
-      expect(formatoEuros(123450), '1.234,50 €');
+      expect(formatoEuros(1250), '12,50\u00a0€');
+      expect(formatoEuros(123450), '1.234,50\u00a0€');
       expect(formatoEurosHablado(1250), '12,50 euros');
       expect(formatoCampo(123450), '1234,50');
     });

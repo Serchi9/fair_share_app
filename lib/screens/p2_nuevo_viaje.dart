@@ -96,19 +96,19 @@ class _EstadoNuevoViaje extends State<PantallaNuevoViaje> {
       _errorTuNombre = _tuNombre.text.trim().isEmpty
           ? 'Escribe tu nombre para que el grupo sepa quién eres.'
           : null;
-      _errorPersonas = _otros.isEmpty
-          ? 'Añade al menos a otra persona del grupo.'
-          : null;
+      // El error va en el propio campo «Otra persona», que es donde cae el
+      // foco: así TalkBack lo lee (antes era un texto suelto y no se oía).
+      if (_otros.isEmpty) {
+        _errorOtra = 'Añade al menos a otra persona del grupo.';
+      }
       _intentoFallido =
-          _errorNombreViaje != null ||
-          _errorTuNombre != null ||
-          _errorPersonas != null;
+          _errorNombreViaje != null || _errorTuNombre != null || _otros.isEmpty;
     });
     if (_errorNombreViaje != null) {
       _focoNombreViaje.requestFocus();
     } else if (_errorTuNombre != null) {
       _focoTuNombre.requestFocus();
-    } else if (_errorPersonas != null) {
+    } else if (_otros.isEmpty) {
       _focoOtra.requestFocus();
     }
     if (_intentoFallido) return;
@@ -143,8 +143,10 @@ class _EstadoNuevoViaje extends State<PantallaNuevoViaje> {
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
-            labelText: 'Nombre del viaje (obligatorio)',
+            labelText: 'Nombre del viaje',
             hintText: 'Por ejemplo, Escapada a Lisboa',
+            // «Obligatorio» en la ayuda: en la etiqueta se cortaba con «…» al 200 %.
+            helperText: 'Obligatorio.',
             errorText: _errorNombreViaje,
             errorMaxLines: 4,
           ),
@@ -156,7 +158,8 @@ class _EstadoNuevoViaje extends State<PantallaNuevoViaje> {
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
-            labelText: 'Tu nombre (obligatorio)',
+            labelText: 'Tu nombre',
+            helperText: 'Obligatorio.',
             errorText: _errorTuNombre,
             errorMaxLines: 4,
           ),
@@ -203,18 +206,23 @@ class _EstadoNuevoViaje extends State<PantallaNuevoViaje> {
         if (_errorPersonas != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.error, color: AppColors.error),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    _errorPersonas!,
-                    style: textos.bodyMedium?.copyWith(color: AppColors.error),
+            child: Semantics(
+              liveRegion: true,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.error, color: AppColors.error),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _errorPersonas!,
+                      style: textos.bodyMedium?.copyWith(
+                        color: AppColors.error,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         const SizedBox(height: 8),
@@ -225,7 +233,9 @@ class _EstadoNuevoViaje extends State<PantallaNuevoViaje> {
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _anadir(),
           decoration: InputDecoration(
-            labelText: 'Nombre de otra persona',
+            labelText: 'Otra persona',
+            helperText: 'Escribe su nombre y pulsa «Añadir persona».',
+            helperMaxLines: 3,
             errorText: _errorOtra,
             errorMaxLines: 4,
           ),

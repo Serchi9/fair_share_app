@@ -96,7 +96,7 @@ void main() {
     await abrirViajeEjemplo(tester);
     await pulsarTexto(tester, 'Añadir gasto');
     await tester.enterText(
-      find.widgetWithText(TextField, 'Importe (obligatorio)'),
+      find.widgetWithText(TextField, 'Importe'),
       '10',
     );
     await pulsarTexto(tester, 'Guardar gasto'); // P1 se redibuja debajo

@@ -204,7 +204,7 @@ class _EstadoNuevoGasto extends State<PantallaNuevoGasto> {
           textInputAction: TextInputAction.next,
           style: textos.titleLarge,
           decoration: InputDecoration(
-            labelText: 'Importe (obligatorio)',
+            labelText: 'Importe',
             hintText: '0,00',
             hintStyle: textos.titleLarge?.copyWith(
               color: AppColors.textoSecundario,
@@ -215,7 +215,9 @@ class _EstadoNuevoGasto extends State<PantallaNuevoGasto> {
             suffix: ExcludeSemantics(
               child: Text('€', style: textos.titleLarge),
             ),
-            helperText: 'En euros. Puedes usar coma o punto: 12,50',
+            // «Obligatorio» va en la ayuda (varias líneas): en la etiqueta se cortaba con «…» al 200 %.
+            helperText:
+                'Obligatorio. En euros. Puedes usar coma o punto: 12,50',
             helperMaxLines: 3,
             errorText: _errorImporte,
             errorMaxLines: 4,
@@ -230,8 +232,9 @@ class _EstadoNuevoGasto extends State<PantallaNuevoGasto> {
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.done,
           decoration: InputDecoration(
-            labelText: 'Concepto (opcional)',
+            labelText: 'Concepto',
             hintText: 'Por ejemplo, Cena',
+            helperText: 'Opcional.',
             hintStyle: textos.bodyLarge?.copyWith(
               color: AppColors.textoSecundario,
               fontStyle: FontStyle.italic,

@@ -67,6 +67,7 @@ class Aviso extends StatelessWidget {
     this.mensaje,
     this.mensajeHablado,
     this.accion,
+    this.alCerrar,
   });
 
   final TipoAviso tipo;
@@ -77,6 +78,10 @@ class Aviso extends StatelessWidget {
   /// de «€»). Si es null se usa [mensaje].
   final String? mensajeHablado;
   final Widget? accion;
+
+  /// Si se indica, el aviso lleva un botón «Cerrar» (no desaparece solo:
+  /// así nadie se lo pierde por tardar en leerlo, WCAG 2.2.1).
+  final VoidCallback? alCerrar;
 
   @override
   Widget build(BuildContext context) {
@@ -147,9 +152,28 @@ class Aviso extends StatelessWidget {
               ],
             ),
           ),
-          if (accion != null) ...[
+          if (accion != null || alCerrar != null) ...[
             const SizedBox(height: 8),
-            Align(alignment: AlignmentDirectional.centerEnd, child: accion),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ?accion,
+                  if (alCerrar != null)
+                    TextButton.icon(
+                      onPressed: alCerrar,
+                      icon: const Icon(Icons.close),
+                      label: Text(
+                        'Cerrar',
+                        semanticsLabel: 'Cerrar el aviso «$titulo»',
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ],
         ],
       ),

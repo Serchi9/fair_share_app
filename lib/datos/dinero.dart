@@ -35,7 +35,11 @@ final RegExp _formato = RegExp(r'^\d+([.,]\d*)?$');
 /// símbolo «€». No acepta separadores de miles para no confundir «1.250»
 /// (mil doscientos cincuenta o uno con veinticinco).
 LecturaImporte leerImporte(String texto) {
-  final limpio = texto.replaceAll('€', '').replaceAll(' ', '').trim();
+  final limpio = texto
+      .replaceAll('€', '')
+      .replaceAll(' ', '')
+      .replaceAll('\u00a0', '')
+      .trim();
   if (limpio.isEmpty) return const LecturaImporte.invalido(mensajeImporteVacio);
   if (!_formato.hasMatch(limpio)) {
     return const LecturaImporte.invalido(mensajeImporteNoValido);
@@ -74,7 +78,8 @@ String _cifras(int centimos) {
 
 /// Formato visible: «1.234,50 €» (siempre en valor absoluto: el sentido de la
 /// deuda se dice con palabras, nunca con el signo ni con el color).
-String formatoEuros(int centimos) => '${_cifras(centimos)} €';
+// Espacio que no se parte: con letra grande el «€» no salta de línea.
+String formatoEuros(int centimos) => '${_cifras(centimos)}\u00a0€';
 
 /// Formato para el lector de pantalla: «12,50 euros». Evita que TalkBack lea
 /// el símbolo de forma distinta según la voz y deja la frase completa (B4).

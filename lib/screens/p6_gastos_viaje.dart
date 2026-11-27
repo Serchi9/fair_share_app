@@ -21,6 +21,8 @@ class PantallaGastosViaje extends StatefulWidget {
 class _EstadoGastosViaje extends State<PantallaGastosViaje> {
   Widget? _aviso;
 
+  void _cerrarAviso() => setState(() => _aviso = null);
+
   Future<void> _editar(Gasto g) async {
     final editado = await Navigator.of(context).pushNamed(
       AppRutas.nuevoGasto,
@@ -32,6 +34,7 @@ class _EstadoGastosViaje extends State<PantallaGastosViaje> {
         key: UniqueKey(),
         tipo: TipoAviso.exito,
         titulo: 'Cambios guardados',
+        alCerrar: _cerrarAviso,
         mensaje:
             '${editado.concepto} · ${formatoEuros(editado.importeCentimos)}',
         mensajeHablado:
@@ -73,6 +76,7 @@ class _EstadoGastosViaje extends State<PantallaGastosViaje> {
         key: UniqueKey(),
         tipo: TipoAviso.exito,
         titulo: 'Gasto eliminado',
+        alCerrar: _cerrarAviso,
         mensaje: '${g.concepto} · ${formatoEuros(g.importeCentimos)}',
         mensajeHablado:
             '${g.concepto}, ${formatoEurosHablado(g.importeCentimos)}',
