@@ -50,3 +50,60 @@ También se probó la navegación por encabezados (control de lectura «Encabeza
 |---|---|---|---|
 | 5 | Al volver de P5, el teclado se reabría y tapaba «Guardar gasto», que está fijo abajo. | La barra inferior sube por encima del teclado (`viewInsets`). | Capturas `s5_hallazgo_teclado_tapa_guardar_antes.png` y `s5_P4_teclado_abierto_*.png`. Test «Con el teclado abierto, «Guardar gasto» queda por encima de él»; falla sin la corrección. |
 | 6 | P1, la pantalla de inicio, mostraba un «Atrás» que no hacía nada después de guardar un gasto. | Se pregunta a la ruta de la propia pantalla (`ModalRoute.canPop`) y no al `Navigator`. | Test «P1 sigue sin «Atrás» tras cambiar datos en otra pantalla»; falla sin la corrección. |
+
+## Segunda ronda: pruebas pendientes (30 de noviembre de 2026)
+
+- **Dispositivo:** emulador Pixel 8, Android 16 (API 36.1, imagen con Google Play), **RAM 4096 MB**, arranque en frío, navegación con 3 botones. Sistema en español (España).
+- **App:** rama `semana5/implementacion-accesible` (commit `b5766bf`), compilación **de perfil** (`flutter build apk --profile`). `flutter test`: 113 tests OK.
+- **Voz:** instalada la voz española de Google TTS. Ahora TalkBack habla en español: el registro del sistema dice `TTS dispatch: es-es-x-eee-lstm-embedded` (en la primera ronda salía la voz inglesa). Queda resuelta la limitación anterior.
+- **Cómo se registró lo que dice TalkBack:** con «Mostrar salida de voz» activado. Se hicieron capturas en ráfaga tras cada gesto y, en el caso de P2, una grabación de pantalla (`screenrecord`) de la que se sacaron 6 fotogramas por segundo. Las tiras `*_voz.jpg` muestran los fragmentos en el orden en que se dijeron.
+
+### 1. Letra al 200 % (Tamaño de texto al máximo, `font_scale` 2.0)
+
+| Comprobación | Resultado | Evidencia |
+|---|---|---|
+| P2: «Nombre del viaje», «Tu nombre» y «Otra persona» enteras, sin «…»; «Obligatorio.» debajo | Sí, también con la etiqueta flotante (campo con texto) | `s5_P2_nuevo_viaje_200.png`, `s5_P2_relleno_200.png` |
+| P4: «Importe», «Concepto», «Pagó» y «Se reparte entre» enteras; «Obligatorio. En euros…» y «Opcional.» debajo | Sí | `s5_P4_nuevo_gasto_200.png`, `s5_P4_reparto_200.png` |
+| «€» sin saltar de línea | Sí en P3, P4, P6 y P7: «12,50 €», «308,64 €», «(12,50 €)». Cuando la línea no cabe, el salto va después del «€», nunca entre la cifra y el «€» | `s5_P3_otras_deudas_200.png`, `s5_P4_reparto_200.png`, `s5_P4_teclado_abierto_200.png`, `s5_P7_marcar_pagada_200.png` |
+| Error del importe al 200 % | Se ve entero, sin cortes | `s5_P4_error_importe_200.png` |
+| Error de P2 al 200 % | Se ve entero con el teclado cerrado. **Con el teclado abierto queda medio tapado** (ver hallazgo 7) | `s5_P2_error_otra_persona_200.png`, `s5_P2_error_aviso_200.png`, `s5_hallazgo_P2_error_tapado_teclado_200.png` |
+
+Se rehicieron `s5_P4_error_importe_200.png`, `s5_P4_nuevo_gasto_200.png`, `s5_P4_teclado_abierto_200.png` y `s5_P7_marcar_pagada_200.png`. Las de P2 son nuevas.
+
+### 2. R3 sin TalkBack: «Deshacer» durante 5 s
+
+Se marcó como pagada «Luis debe 78,50 € a Ana» y se hicieron capturas con la hora:
+
+| Tiempo desde la pulsación | «Deshacer» |
+|---|---|
+| 1,7 s | Visible |
+| 3,6 s | Visible |
+| 5,3 s | Ya no está; el aviso sigue, con «Cerrar» |
+
+Resultado: correcto. Evidencia: `s5_R3_sin_talkback_t1.7s.png`, `…t3.6s.png`, `…t5.3s.png`.
+
+### 3. Con TalkBack y voz española
+
+| Prueba | Lo que dice TalkBack | ¿Correcto? | Evidencia |
+|---|---|---|---|
+| R3 con TalkBack: «Deshacer» no desaparece | Al confirmar: «Marcada como pagada. Debes 12,50 euros a Ana». A los **más de 30 s**, «Deshacer» sigue: «Deshacer: la deuda «Debes 12,50 euros a Ana» vuelve a estar pendiente» | Sí | `tb15_R3_anuncio_marcada_pagada.png`, `tb12_R3_deshacer_sigue_30s.png` |
+| R1: Importe | «Importe», «Cuadro de edición.», «Toca dos veces para editar texto»; después, «Obligatorio. En euros. Puedes usar coma o punto: 12,50». Al editar, «Mostrando Teclado numérico» | Sí | — |
+| R1: Pagó | «Pagó: Lucía (tú)», «Botón», «Toca dos veces para cambiar quién pagó» | Sí | `tb16_R1_pago.png` |
+| R1: Se reparte entre | «Se reparte entre: Todos (4 personas)», «Botón»; después, «A partes iguales: 12,00 € cada uno» | Sí | `tb17_R1_se_reparte_entre.png`, `tb27_R1_a_partes_iguales_voz.jpg` |
+| R1: Guardar gasto | «Guardar gasto», «Botón», «Toca dos veces para activar» | Sí | `tb18_R1_guardar_gasto.png` |
+| R1: anuncio | «Gasto guardado. Gasto, 48,00 euros, pagó Lucía» | Sí | `tb19_R1_gasto_guardado.png`, `tb19_R1_gasto_guardado_voz.jpg` |
+| Importe erróneo (abc) | «No se ha guardado el gasto. Corrige el importe y vuelve a pulsar «Guardar gasto».» y después «El importe no es válido. Escribe solo números, por ejemplo 12,50.» | Sí | `tb22_P4_error_importe.png`, `tb22_P4_error_importe_voz.jpg` |
+| Nuevo viaje sin personas → «Crear viaje» (1.ª pulsación) | «No se ha creado el viaje. Revisa los campos marcados y vuelve a pulsar «Crear viaje».» → «Editando. Cuadro de edición.» → «Otra persona,» → «Añade al menos a otra persona del grupo.» (a los 10,8 s de la pulsación) | Sí | `tb23_P2_crear_viaje_sin_personas_voz.jpg`, `tb24_P2_campo_otra_persona_error.png` |
+| «Cerrar» del aviso «Marcada como pagada» | «Cerrar el aviso «Marcada como pagada»», «Botón». Al activarlo, el aviso desaparece; el foco pasa a «Viajes» | Sí (foco: ver problema 3) | `tb13_cerrar_aviso_foco.png`, `tb14_aviso_cerrado.png` |
+| «Cerrar» del aviso «Gasto guardado» | «Cerrar el aviso «Gasto guardado»», «Botón». Al activarlo, el aviso desaparece; el foco pasa a «Viajes» | Sí (foco: ver problema 3) | `tb20_cerrar_gasto_guardado.png`, `tb21_gasto_guardado_cerrado.png` |
+
+### Hallazgos nuevos (sin corregir todavía)
+
+| N.º | Problema | Severidad | Evidencia |
+|---|---|---|---|
+| 7 | P2 al 200 % con el teclado abierto: tras «Crear viaje», el foco va a «Otra persona» y el error «Añade al menos a otra persona del grupo» queda **medio tapado por la barra fija de «Crear viaje»**. Se ve entero al cerrar el teclado. Es el mismo tipo de problema que el n.º 5: la pantalla desplaza el campo, pero no su texto de error. | Media (WCAG 1.4.10 / 3.3.1) | `s5_hallazgo_P2_error_tapado_teclado_200.png` |
+| 8 | P2, **segunda pulsación** de «Crear viaje» con el mismo error: TalkBack **no dice nada**. El aviso ya estaba en pantalla con el mismo texto (la región viva no cambia), el campo ya tenía el foco y el foco de TalkBack se queda en «Crear viaje». Quien no ve no sabe que no ha pasado nada. | Media (WCAG 4.1.3) | `tb25_P2_segunda_pulsacion_sin_voz.png`, `tb25_P2_segunda_pulsacion_sin_voz_voz.jpg` |
+| 9 | Al cambiar de ventana, TalkBack dice «Ventana fair_share»: lee el `android:label="fair_share"` de `AndroidManifest.xml` (la app usa «Fair Share» como `title`). | Baja | `tb26_ventana_fair_share_voz.jpg` |
+| 10 | «A partes iguales: 12,00 € cada uno» usa el símbolo «€» en el texto que se lee, mientras que el resto de la app dice «euros» (`mensajeHablado`). La voz española lo pronuncia, pero es incoherente con el resto. | Baja | `tb27_R1_a_partes_iguales_voz.jpg` |
+
+El problema 3 (el foco salta a «Viajes» cuando desaparece el elemento que lo tenía) también ocurre al pulsar «Cerrar» en los avisos.
